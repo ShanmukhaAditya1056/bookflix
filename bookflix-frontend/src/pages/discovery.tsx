@@ -1,33 +1,15 @@
 import { useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { BookOpen, Search, Sparkles } from 'lucide-react'
-import { Link, Navigate, useSearchParams } from 'react-router-dom'
+import { Navigate, useSearchParams } from 'react-router-dom'
 import { useSession } from '../app/session'
-import { BookCard, BookCarousel, BookCover, Pagination, SearchBar } from '../components/catalog'
+import { BookCard, BookCarousel, Pagination, SearchBar } from '../components/catalog'
+import { HeroBanner } from '../features/hero/hero'
 import { EmptyState, ErrorState, LoadingSkeleton } from '../components/states'
 import { HOME_SHELF_LIMIT, selectHomeShelves } from '../features/home-shelves'
 import { useGenres, useRecommendations, useShelf } from '../hooks/catalog'
 import { api } from '../lib/api'
 import { recommendationFallback, sortLabels } from '../lib/labels'
-import type { Book, BookSort, Recommendation } from '../types/api'
-
-function HeroBanner({ featured, reader }: { featured?: Book; reader: boolean }) {
-  return <section className={'hero' + (reader ? ' reader-hero' : '')}>
-    <div className="container hero-inner">
-      <div className="hero-copy">
-        <span className="eyebrow"><Sparkles size={15} aria-hidden="true" /> {reader && featured ? 'Featured read' : 'A home for curious readers'}</span>
-        <h1>{reader ? featured?.title ?? 'Find your next read.' : <>Find your next<br /><em>favorite book.</em></>}</h1>
-        <p>{reader && featured ? featured.author.name + (featured.publishedYear === null ? '' : ' · ' + featured.publishedYear) + ' · ' + (featured.genres[0]?.name ?? 'Featured book') : 'Explore stories worth getting lost in, find recommendations that fit your taste, and give every good read a place on your shelf.'}</p>
-        <div className="actions">
-          {reader && featured && <Link className="btn primary" to={'/books/' + featured.id}><BookOpen size={18} aria-hidden="true" /> View book</Link>}
-          {!reader && <Link className="btn primary" to="/register"><BookOpen size={18} aria-hidden="true" /> Start reading</Link>}
-          <Link className="btn secondary" to="/discover"><Search size={18} aria-hidden="true" /> Explore catalog</Link>
-        </div>
-      </div>
-      {featured && <div className="hero-book"><BookCover book={featured} eager /></div>}
-    </div>
-  </section>
-}
+import type { BookSort, Recommendation } from '../types/api'
 
 function RecommendationShelf({ title, result, items = result.data?.items ?? [], empty, hideUnanchored }: {
   title: string; result: ReturnType<typeof useRecommendations>; items?: Recommendation['items']; empty: string; hideUnanchored?: boolean
@@ -67,9 +49,9 @@ export function HomePage() {
     personal: personal.data?.items, anchored: anchored.data?.items,
     trending: trending.data?.items, genres: genres.data?.items,
   }, reading.data)
-  const featured = shelves.personal[0]?.book ?? shelves.trending[0]?.book ?? shelves.genres[0]?.book ?? shelves.anchored[0]?.book
+  const pick = shelves.personal[0] ?? shelves.trending[0] ?? shelves.genres[0] ?? shelves.anchored[0]
   return <>
-    <HeroBanner featured={featured} reader />
+    <HeroBanner featured={pick?.book} reason={pick?.reason} reader />
     <div className="container section stacked">
       {reading.data?.length ? <BookCarousel title="Continue Reading" items={reading.data}
         note={reading.isError ? 'Couldn’t refresh your reading progress. Showing the last loaded shelf.' : undefined} /> :

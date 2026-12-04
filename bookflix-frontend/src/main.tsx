@@ -4,6 +4,8 @@ import { BrowserRouter } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ApiError } from './lib/api'
 import { App } from './app/app'
+import '@fontsource/im-fell-english/400.css'
+import '@fontsource-variable/hanken-grotesk'
 import './app/styles.css'
 
 const client = new QueryClient({ defaultOptions: { queries: {

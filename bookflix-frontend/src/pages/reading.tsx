@@ -119,7 +119,7 @@ function BookDetails({ id }: { id: number }) {
   const book = detail.data
   return <div className="container section stacked">
     <section className="detail-hero">
-      <div className="detail-cover"><BookCover book={book} eager /></div>
+      <div className="detail-cover"><div className="book-object"><BookCover book={book} eager /></div></div>
       <div className="stacked detail-copy">
         <div><h1>{book.title}</h1><p className="detail-author">by {book.author.name}</p></div>
         <div className="actions"><RatingStars average={book.averageRating} count={book.ratingCount} /><span className="muted">{book.likeCount} {book.likeCount === 1 ? 'like' : 'likes'}</span></div>

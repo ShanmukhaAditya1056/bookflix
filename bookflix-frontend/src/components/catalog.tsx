@@ -1,18 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
-import { BookOpen, ChevronLeft, ChevronRight, Search, Star } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Search, Star } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { clothFor } from '../lib/cloth'
 import type { Book, Genre } from '../types/api'
-
-const palettes = ['rose', 'teal', 'violet', 'gold', 'navy', 'green']
 
 export function BookCover({ book, eager = false }: { book: Book; eager?: boolean }) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null)
-  const palette = palettes[((book.id % palettes.length) + palettes.length) % palettes.length]
   const fallback = !book.coverUrl || failedUrl === book.coverUrl
-  return <div className={'book-cover cover-' + palette} aria-hidden="true">
+  return <div className={'book-cover cloth-' + clothFor(book.id).name} aria-hidden="true">
     {fallback ? <div className="cover-print">
-      <BookOpen className="cover-mark" size={30} strokeWidth={1} />
       <span className="cover-title">{book.title}</span>
+      <span className="cover-fleuron">❦</span>
       <span className="cover-author">{book.author.name}</span>
     </div> : <img loading={eager ? 'eager' : 'lazy'} src={book.coverUrl ?? undefined} alt="" referrerPolicy="no-referrer" onError={() => setFailedUrl(book.coverUrl)} />}
   </div>

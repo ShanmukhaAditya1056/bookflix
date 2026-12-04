@@ -6,9 +6,10 @@ import { BookPage, BookshelfPage } from '../pages/reading'
 import { DiscoverPage, HomePage, LandingPage } from '../pages/discovery'
 import { AdminRoute, ProtectedRoute, SessionProvider } from './session'
 import { AppShell } from './shell'
+import { IntroGate } from '../features/intro/intro-gate'
 
 export function App() {
-  return <SessionProvider><ToastProvider><Routes><Route element={<AppShell />}>
+  return <SessionProvider><ToastProvider><IntroGate><Routes><Route element={<AppShell />}>
     <Route index element={<LandingPage />} />
     <Route path="discover" element={<DiscoverPage />} />
     <Route path="books/:id" element={<BookPage />} />
@@ -22,5 +23,5 @@ export function App() {
       <Route element={<AdminRoute />}><Route path="admin" element={<AdminPage />} /></Route>
     </Route>
     <Route path="*" element={<NotFound />} />
-  </Route></Routes></ToastProvider></SessionProvider>
+  </Route></Routes></IntroGate></ToastProvider></SessionProvider>
 }

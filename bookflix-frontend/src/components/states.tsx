@@ -30,7 +30,7 @@ export function FormError({ error }: { error: Error | null }) {
 
 function SystemPage({ status, heading, copy }: { status: number; heading: string; copy: string }) {
   return <div className="container section system-page">
-    <span className="eyebrow">{status}</span><h1>{heading}</h1><p>{copy}</p><Link className="btn primary" to="/discover">Explore books</Link>
+    <span className="system-code" aria-hidden="true">{status}</span><h1>{heading}</h1><p>{copy}</p><Link className="btn primary" to="/discover">Explore books</Link>
   </div>
 }
 
